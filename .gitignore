@@ -1,0 +1,8 @@
+node_modules/
+.env*
+*.backup
+*.dump
+*.log
+.vscode/
+public/app.js
+public/app.css
