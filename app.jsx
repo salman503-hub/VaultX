@@ -137,7 +137,7 @@ function App() {
               required
               type="email"
               name="email"
-              defaultValue="ilyas@vaultx.test"
+              defaultValue="suleman@vaultx.test"
             />
           </label>
           <label>
@@ -162,7 +162,7 @@ function App() {
             {reg ? "Back to sign in" : "Register a customer"}
           </button>
           <small>
-            Demo users · ilyas, sara, staff or admin @vaultx.test
+            Demo users · suleman, sara, staff or admin @vaultx.test
             <br />
             Shared password · VaultX!2026
           </small>

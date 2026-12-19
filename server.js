@@ -32,7 +32,7 @@ async function init() {
     await c.query(fs.readFileSync("schema.sql", "utf8"));
     for (const [name, user, role] of [
       ["Cash desk", "cash", "system"],
-      ["Muhammad Ilyas", "ilyas", "customer"],
+      ["Muhammad Suleman", "suleman", "customer"],
       ["Sara Khan", "sara", "customer"],
       ["Omar Ali", "omar", "customer"],
       ["Ayesha Noor", "admin", "admin"],

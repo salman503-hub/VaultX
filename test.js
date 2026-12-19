@@ -34,7 +34,7 @@ async function test() {
           password: "VaultX!2026",
         })
       ).token;
-    const customer = await login("ilyas"),
+    const customer = await login("suleman"),
       admin = await login("admin"),
       staff = await login("staff");
     await api("api/data", "bad", null, 401);

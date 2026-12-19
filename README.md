@@ -1,5 +1,7 @@
 # VaultX | Advanced DBMS mini project
 
+**Muhammad Suleman** · Advanced Database Management Systems
+
 A local banking simulation for a university demonstration. Use fictional data only. Deposits and withdrawals move simulated PKR between the customer and a cash desk. No external payment services are connected.
 
 ![Customer dashboard](Dashboard.png)
@@ -38,7 +40,7 @@ Use VaultX!2026 for every sample login.
 
 | Email | Role | Access |
 | --- | --- | --- |
-| ilyas@vaultx.test | Customer 1002 | Own statement, transfer, deposit, withdraw |
+| suleman@vaultx.test | Customer 1002 | Own statement, transfer, deposit, withdraw |
 | sara@vaultx.test | Customer 1003 | Verify receipt in a separate browser |
 | omar@vaultx.test | Customer 1004 | Additional recipient |
 | staff@vaultx.test | Employee | View customers, review alerts, inspect audit |
@@ -46,7 +48,7 @@ Use VaultX!2026 for every sample login.
 
 ## Five-minute presentation
 
-1. Sign in as Ilyas and transfer PKR 5,000 to 1003. Show both statements using separate sessions. The dashboard polls every five seconds. Reports provides a trend for 7 or 30 calendar days. The statement and CSV include all rows matching the search, independent of chart period. Statement timestamps are UTC.
+1. Sign in as Suleman and transfer PKR 5,000 to 1003. Show both statements using separate sessions. The dashboard polls every five seconds. Reports provides a trend for 7 or 30 calendar days. The statement and CSV include all rows matching the search, independent of chart period. Statement timestamps are UTC.
 2. Deposit PKR 50,000. Open Security. Large payments and three or more outgoing customer payments in a minute trigger review. These are simple flags, never proof of fraud.
 3. Sign in as admin. Review the alert and freeze 1002 under Customers. Show the audit record and frozen actions, then unfreeze. Staff cannot freeze accounts.
 4. Run Database lab. Compare scan type, rows filtered, buffers and execution time for 100,000 synthetic rows. The temporary table is dropped at commit. Times vary with caching and hardware.
@@ -86,3 +88,13 @@ Expect zero mismatches. Compare row counts and balances against the original bef
 ## Scope and verification
 
 Tested natively with Node 24, PostgreSQL 19 and Chromium. Docker configuration targets PostgreSQL 17. Docker startup, Windows launcher and dump/restore commands were not executed in the build environment. Roles are enforced at the API layer, with a shared database owner for local setup. Direct database access can bypass application controls. The demo includes public passwords, simplified identity checks, no production rate limiting and no hardened secret management. Keep it local. Never use real funds or personal information.
+
+## Updating an existing classroom database
+
+Fresh installations use suleman@vaultx.test. If account 1002 still uses the original demo login, run the following once in the vaultx Query Tool after verifying that 1002 is the original sample account. This keeps the password, balances and transaction history.
+
+```sql
+UPDATE people SET name = 'Muhammad Suleman', email = 'suleman@vaultx.test'
+WHERE id = 1002 AND role = 'customer' AND email LIKE '%@vaultx.test'
+AND NOT EXISTS (SELECT 1 FROM people WHERE email = 'suleman@vaultx.test');
+```
