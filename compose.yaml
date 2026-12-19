@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: vaultx
+      POSTGRES_PASSWORD: vx_local_only
+    volumes:
+      - vxdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d vaultx -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgres://postgres:vx_local_only@db:5432/vaultx
+      HOST: 0.0.0.0
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  vxdata:
